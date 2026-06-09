@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Khint Joseph O. Fuentes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0f;
+      --bg2: #111114;
+      --bg3: #17171b;
+      --surface: #1c1c21;
+      --border: #2a2a32;
+      --border2: #333340;
+      --text: #e8e8f0;
+      --text-soft: #8a8a9a;
+      --text-muted: #55555f;
+      --accent: #7c6af7;
+      --accent2: #a89bf9;
+      --accent-glow: rgba(124,106,247,0.18);
+      --accent-bg: rgba(124,106,247,0.08);
+      --green: #4ade80;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,13,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent2); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 2rem 2rem;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* grid lines bg */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* glow blob */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 10%; right: 5%;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,106,247,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-bg);
+      border: 1px solid rgba(124,106,247,0.3);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.03em;
+    }
+
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-text h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text h1 .highlight {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      font-size: 1.1rem;
+      color: var(--text-soft);
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
+
+    .hero-text p {
+      color: var(--text-soft);
+      font-size: 0.97rem;
+      max-width: 440px;
+      margin-bottom: 2.2rem;
+      line-height: 1.8;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: white;
+      padding: 0.75rem 1.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 30px rgba(124,106,247,0.4);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--text);
+      padding: 0.75rem 1.6rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--border2);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent2);
+      transform: translateY(-2px);
+    }
+
+    /* hero card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .avatar-box {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 2px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 2.5rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-card .role-tag {
+      font-size: 0.8rem;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .info-value { color: var(--text); font-weight: 500; }
+
+    /* SECTIONS */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    section:nth-child(even) { background: var(--bg2); }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 3rem;
+      color: var(--text);
+    }
+
+    .section-title span { color: var(--accent); }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-soft);
+      line-height: 1.9;
+      margin-bottom: 1.1rem;
+      font-size: 0.96rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent2);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .about-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .detail-header {
+      padding: 1.2rem 1.5rem;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .detail-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .detail-item:last-child { border-bottom: none; }
+    .detail-label { color: var(--text-muted); }
+    .detail-value { color: var(--text); font-weight: 500; }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .skill-icon {
+      font-size: 1.2rem;
+      width: 32px; text-align: center;
+    }
+
+    .skill-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 40px rgba(124,106,247,0.15);
+    }
+
+    .project-thumb {
+      height: 170px;
+      background: var(--bg3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-bg) 0%, transparent 60%);
+    }
+
+    .project-body {
+      padding: 1.5rem;
+    }
+
+    .project-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.6rem;
+    }
+
+    .project-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      background: var(--accent-bg);
+      border: 1px solid rgba(124,106,247,0.2);
+      color: var(--accent2);
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--accent2);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: white; }
+    .project-link::after { content: '→'; }
+
+    /* EDUCATION */
+    .edu-timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .edu-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+
+    .edu-item {
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+
+    .edu-item:last-child { padding-bottom: 0; }
+
+    .edu-dot {
+      position: absolute;
+      left: -2.45rem;
+      top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .edu-year {
+      font-size: 0.75rem;
+      color: var(--accent2);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .edu-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .edu-school {
+      font-size: 0.88rem;
+      color: var(--accent2);
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-card p {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    /* CONTACT */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-intro p {
+      color: var(--text-soft);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 0.96rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: var(--accent-bg);
+      border: 1px solid rgba(124,106,247,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-wrap { }
+    .contact-detail-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-detail-value { font-size: 0.92rem; color: var(--text); font-weight: 500; }
+
+    .contact-panel {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--bg3) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-panel::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .contact-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    }
+
+    .contact-panel h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.7rem;
+    }
+
+    .contact-panel p {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    footer span { color: var(--text-soft); }
+
+    /* RESPONSIVE */
+    @media (max-width: 750px) {
+      .hero-inner, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .nav-links { display: none; }
+      .edu-timeline { padding-left: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">KJ<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Available for collaboration
+      </div>
+      <h1><span class="highlight">Khint Joseph</span><br>O. Fuentes</h1>
+      <div class="hero-role">Student · Aspiring Developer</div>
+      <p>A passionate IT student from Davao del Norte State College, building real-world projects and growing one line of code at a time.</p>
+      <div class="hero-btns">
+        <a href="#works" class="btn-primary">View My Projects</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="avatar-box">👤</div>
+      <h3>Khint Joseph O. Fuentes</h3>
+      <div class="role-tag">// Student @ DNSC</div>
+      <div class="info-row">
+        <span class="info-label">Status</span>
+        <span class="info-value">Student</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">School</span>
+        <span class="info-value">DNSC</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Projects</span>
+        <span class="info-value" style="color:var(--green)">2 Completed</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Location</span>
+        <span class="info-value">Davao del Norte, PH</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-eyebrow">Get to know me</div>
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>Hi! I'm Khint Joseph, a dedicated IT student at Davao del Norte State College with a growing passion for technology and software development.</p>
+          <p>I enjoy working with my groupmates on meaningful projects that challenge my thinking and push my technical skills forward. From building school resource systems to community-focused tools like barangay management systems, I love creating solutions that matter.</p>
+          <p>I'm always eager to explore new frameworks, learn best practices, and collaborate with others who share the same drive for building great things.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Projects Done</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Learning Mode</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-details">
+        <div class="detail-header">// profile.json</div>
+        <div class="detail-item">
+          <span class="detail-label">name</span>
+          <span class="detail-value">Khint Joseph O. Fuentes</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">role</span>
+          <span class="detail-value">Student</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">school</span>
+          <span class="detail-value">Davao del Norte State College</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">phone</span>
+          <span class="detail-value">09936045583</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">location</span>
+          <span class="detail-value">Davao del Norte, PH</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-eyebrow">What I work with</div>
+    <h2 class="section-title">My <span>Skills</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon">🌐</span><span class="skill-name">HTML & CSS</span></div>
+      <div class="skill-card"><span class="skill-icon">⚡</span><span class="skill-name">JavaScript</span></div>
+      <div class="skill-card"><span class="skill-icon">🐍</span><span class="skill-name">Python</span></div>
+      <div class="skill-card"><span class="skill-icon">🗄️</span><span class="skill-name">MySQL</span></div>
+      <div class="skill-card"><span class="skill-icon">🔧</span><span class="skill-name">Git & GitHub</span></div>
+      <div class="skill-card"><span class="skill-icon">📱</span><span class="skill-name">Responsive Design</span></div>
+      <div class="skill-card"><span class="skill-icon">🤝</span><span class="skill-name">Teamwork</span></div>
+      <div class="skill-card"><span class="skill-icon">🧩</span><span class="skill-name">Problem Solving</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="works">
+  <div class="section-inner">
+    <div class="section-eyebrow">Things I've built</div>
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-thumb">📚</div>
+        <div class="project-body">
+          <div class="project-status">Completed</div>
+          <div class="project-title">School Resource Management System</div>
+          <p class="project-desc">A web-based system designed to manage and organize school resources efficiently. Allows staff to track, request, and monitor school materials and equipment.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">PHP</span>
+          </div>
+          <a href="https://github.com/ethelgabutero514" class="project-link" target="_blank">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">🏘️</div>
+        <div class="project-body">
+          <div class="project-status">Completed</div>
+          <div class="project-title">Barangay Residency System</div>
+          <p class="project-desc">A community management system built for barangay offices to handle resident records, certificate requests, and residency documentation with ease.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">MySQL</span>
+          </div>
+          <a href="https://github.com/ethelgabutero514" class="project-link" target="_blank">View Project</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-eyebrow">Academic Journey</div>
+    <h2 class="section-title">My <span>Education</span></h2>
+    <div class="edu-timeline">
+
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-year">Present</div>
+        <div class="edu-card">
+          <h3>Bachelor of Science in Information Technology</h3>
+          <div class="edu-school">Davao del Norte State College</div>
+          <p>Pursuing a degree in Information Technology with focus on web development, database management, and software engineering principles.</p>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-dot"></div>
+        <div class="edu-year">Senior High School</div>
+        <div class="edu-card">
+          <h3>Senior High School Graduate</h3>
+          <div class="edu-school">Philippines</div>
+          <p>Completed senior high school education before pursuing tertiary studies in the field of information technology.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow">Reach out</div>
+    <h2 class="section-title">Get in <span>Touch</span></h2>
+    <div class="contact-wrap">
+      <div class="contact-intro">
+        <p>Whether it's a project collaboration, academic discussion, or just a friendly chat — my inbox is always open.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail-wrap">
+            <div class="contact-detail-label">Phone</div>
+            <div class="contact-detail-value">09936045583</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">🐙</div>
+          <div class="contact-detail-wrap">
+            <div class="contact-detail-label">GitHub</div>
+            <div class="contact-detail-value">github.com/ethelgabutero514</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail-wrap">
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-value">Davao del Norte, Philippines</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-panel">
+        <h3>Let's Build<br>Something Together</h3>
+        <p>I'm always open to new opportunities, group projects, or just swapping ideas over a conversation.</p>
+        <a href="tel:09936045583" class="btn-primary">Call Me Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Khint Joseph O. Fuentes</span> · Designed with ♥ · All rights reserved</p>
+</footer>
+
+</body>
+</html>
